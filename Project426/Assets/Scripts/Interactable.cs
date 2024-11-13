@@ -10,11 +10,11 @@ public abstract class Interactable : MonoBehaviour
     //from player script
     public void BaseInteract()
     {
-        Intercat();
+        Interact();
 
     }
 
-   protected virtual void Intercat()
+   protected virtual void Interact()
     {
         //template for subclasses
     }

@@ -19,7 +19,7 @@ public class KeyPad : Interactable
     {
         
     }
-    protected override void Intercat()
+    protected override void Interact()
     {
         doorOpen = !doorOpen;
         door.GetComponent<Animator>().SetBool("IsOpen", doorOpen);

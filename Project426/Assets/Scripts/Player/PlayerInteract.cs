@@ -18,24 +18,22 @@ public class PlayerInteract : MonoBehaviour
         cam = GetComponent<PlayerLook>().cam;
         PlayerUi = GetComponent<PlayerUI>();
         inputManager = GetComponent<InputManager>();
-
-
     }
 
     // Update is called once per frame
     void Update()
     {
-        PlayerUi.UptadeText(string.Empty);
+        PlayerUi.UpdateText(string.Empty);
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
         Debug.DrawRay(ray.origin, ray.direction* distance);
-        RaycastHit hitinfo;
-        if(Physics.Raycast(ray, out hitinfo, distance, mask))
+        RaycastHit hitInfo;
+        if(Physics.Raycast(ray, out hitInfo, distance, mask))
         {
-            if(hitinfo.collider.GetComponent<Interactable>() != null)
+            if(hitInfo.collider.GetComponent<Interactable>() != null)
             {
-                Interactable interactable = hitinfo.collider.GetComponent<Interactable>();
+                Interactable interactable = hitInfo.collider.GetComponent<Interactable>();
 
-                PlayerUi.UptadeText(interactable.promptMessage);
+                PlayerUi.UpdateText(interactable.promptMessage);
                 if (inputManager.onFoot.Interact.triggered)
                 {
                     interactable.BaseInteract();
