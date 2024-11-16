@@ -50,7 +50,6 @@ public class PlayerHealth : MonoBehaviour
     }
     public void UpdateHealthUI()
     {
-        Debug.Log(health);
         float fillF = frontHealthBar.fillAmount;
         float fillB = BackHealthBar.fillAmount;
         float hFraction = health / maxHealth;
