@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+
 public class AttackState : BaseState
 {
     private float moveTimer;
@@ -26,6 +27,7 @@ public class AttackState : BaseState
             if (shotTimer > enemy.fireRate)
             {
                 Shoot();
+                enemy.gunsound.Play();
             }
             // after random time move enemy to random position
             if(moveTimer > Random.Range(3, 7))

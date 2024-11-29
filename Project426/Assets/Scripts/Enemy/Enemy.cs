@@ -5,6 +5,7 @@ using UnityEngine.AI;
 
 public class Enemy : MonoBehaviour
 {
+    public AudioSource gunsound;
     private StateMachine stateMachine;
     private NavMeshAgent agent;
     private GameObject player;

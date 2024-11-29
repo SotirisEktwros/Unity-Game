@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Activasion : MonoBehaviour
 {
+    public AudioSource Trapsound;
     public float damage;
     private Animator animator;
     // Start is called before the first frame update
@@ -26,6 +27,7 @@ public class Activasion : MonoBehaviour
             if(player != null)
             {
                 player.TakeDamage(damage);
+                Trapsound.Play();
             }
             // Start resetting the Animator
             // Start resetting the Animator
