@@ -77,4 +77,10 @@ public class PlayerMotor : MonoBehaviour
         }
 
     }
+
+    public void AdjustSpeed(float multiplier)
+    {
+        speed *= multiplier; // Apply a speed multiplier
+    }
+
 }

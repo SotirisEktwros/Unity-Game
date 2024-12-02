@@ -18,12 +18,20 @@ public class PlayerHealth : MonoBehaviour
     public float fadeSpeed; // how quickly image fades
 
     private float durationTimer;
+
+    // Reference to the fire particle
+    private ParticleSystem fireEffect;
+
     // Start is called before the first frame update
     void Start()
     {
         health = maxHealth;
         // clear image at the start of the game
         overlay.color = new Color(overlay.color.r, overlay.color.g, overlay.color.b, 0);
+
+        // Find the fire effect
+        fireEffect = GetComponentInChildren<ParticleSystem>();
+
     }
 
     // Update is called once per frame
@@ -31,23 +39,26 @@ public class PlayerHealth : MonoBehaviour
     {
         health = Mathf.Clamp(health, 0, maxHealth);
         UpdateHealthUI();
-        if(overlay.color.a > 0)
+        if (fireEffect == null || !fireEffect.isPlaying)
         {
-            if (health < 30)
+            if (overlay.color.a > 0)
             {
-                return;
-            }
-            durationTimer += Time.deltaTime;
-            if (durationTimer > duration)
-            {
-                // fade image
-                float tempAlpha = overlay.color.a;
-                tempAlpha -= Time.deltaTime * fadeSpeed;
-                overlay.color = new Color(overlay.color.r, overlay.color.g, overlay.color.b, tempAlpha);
+                if (health < 30)
+                {
+                    return;
+                }
+                durationTimer += Time.deltaTime;
+                if (durationTimer > duration)
+                {
+                    // Fade image
+                    float tempAlpha = overlay.color.a;
+                    tempAlpha -= Time.deltaTime * fadeSpeed;
+                    overlay.color = new Color(overlay.color.r, overlay.color.g, overlay.color.b, tempAlpha);
+                }
             }
         }
-
     }
+
     public void UpdateHealthUI()
     {
         float fillF = frontHealthBar.fillAmount;
@@ -78,8 +89,12 @@ public class PlayerHealth : MonoBehaviour
         health -= damage;
         lerpTimer = 0f;
         durationTimer = 0;
-        overlay.color = new Color(overlay.color.r, overlay.color.g, overlay.color.b, 1);
 
+        // Only show the damage overlay if the fire effect is not active
+        if (fireEffect == null || !fireEffect.isPlaying)
+        {
+            overlay.color = new Color(overlay.color.r, overlay.color.g, overlay.color.b, 1);
+        }
     }
 
     public void RestoreHealth(float healAmount)
