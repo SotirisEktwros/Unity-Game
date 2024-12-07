@@ -6,8 +6,17 @@ using UnityEngine.SceneManagement;
 public class StatueCollect : Interactable
 {
     public GameObject particle;
+    public GameObject congratsScreen; 
 
     public static int collectedCount = 0;
+    private void Start()
+    {
+        if (congratsScreen != null)
+        {
+            congratsScreen.SetActive(false); // hide screen until game ends
+        }
+    }
+
     protected override void Interact()
     {
         collectedCount++;
@@ -24,21 +33,22 @@ public class StatueCollect : Interactable
     {
         // "Congratulations" screen
         Debug.Log("Congrats! You collected all 3 Golden Dragon Statues!");
-
-        // Optionally, load a new scene or activate a UI element
-        // Uncomment the following lines if using a UI canvas:
-        /*
-        GameObject congratsScreen = GameObject.Find("CongratsScreen");
         if (congratsScreen != null)
         {
             congratsScreen.SetActive(true);
         }
-        */
-
-        // Optionally, stop time
         Time.timeScale = 0;
 
-        // Optionally, load a new scene
-        // SceneManager.LoadScene("CongratulationsScene");
+        // Show cursor
+        Cursor.lockState = CursorLockMode.None; 
+        Cursor.visible = true; 
+    }
+    public void RestartGame()
+    {
+        collectedCount = 0;
+        // Continue time
+        Time.timeScale = 1;
+        // Reload scene
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
