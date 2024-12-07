@@ -54704,7 +54704,7 @@ RectTransform:
   m_Children:
   - {fileID: 1853276435}
   - {fileID: 1064616018}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2092521746}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -77521,7 +77521,7 @@ RectTransform:
   m_Children:
   - {fileID: 1976154161}
   - {fileID: 1142640583}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2092521746}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -87688,6 +87688,8 @@ Transform:
   - {fileID: 828399435}
   - {fileID: 1647064292}
   - {fileID: 1918789016}
+  - {fileID: 1408077046}
+  - {fileID: 1896021181}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2092798636
@@ -89912,6 +89914,7 @@ MonoBehaviour:
   overlay: {fileID: 2035931429}
   duration: 1
   fadeSpeed: 1.5
+  congratsScreen: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -89919,5 +89922,3 @@ SceneRoots:
   - {fileID: 1679765317}
   - {fileID: 6328753201749393397}
   - {fileID: 2092521746}
-  - {fileID: 1896021181}
-  - {fileID: 1408077046}
