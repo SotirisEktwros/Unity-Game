@@ -23,7 +23,7 @@ public class StatueCollect : Interactable
         Debug.Log("Collected Count: " + collectedCount);
         Destroy(gameObject);
         Instantiate(particle, transform.position, Quaternion.identity);
-        if (collectedCount == 1)
+        if (collectedCount == 4)
         {
             EndGame();
         }
@@ -32,7 +32,7 @@ public class StatueCollect : Interactable
     private void EndGame()
     {
         // "Congratulations" screen
-        Debug.Log("Congrats! You collected all 3 Golden Dragon Statues!");
+        Debug.Log("Congrats! You collected all 4 Golden Dragon Statues!");
         if (congratsScreen != null)
         {
             congratsScreen.SetActive(true);
@@ -45,7 +45,6 @@ public class StatueCollect : Interactable
     }
     public void RestartGame()
     {
-        collectedCount = 0;
 
         if (congratsScreen != null)
         {
@@ -58,5 +57,7 @@ public class StatueCollect : Interactable
 
         // Reload scene
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        collectedCount = 0;
+
     }
 }
