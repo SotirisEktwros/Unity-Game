@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using UnityEditor;
 #if UNITY_EDITOR
 using UnityEditor;
@@ -26,6 +27,7 @@ public class PlayerHealth : MonoBehaviour
     // Reference to the fire particle
     private ParticleSystem fireEffect;
     private bool isDead = false;
+    public GameObject congratsScreen;
 
     // Start is called before the first frame update
     void Start()
@@ -36,7 +38,10 @@ public class PlayerHealth : MonoBehaviour
 
         // Find the fire effect
         fireEffect = GetComponentInChildren<ParticleSystem>();
-
+        if (congratsScreen != null)
+        {
+            congratsScreen.SetActive(false); // hide screen until game ends
+        }
     }
 
     // Update is called once per frame
@@ -118,7 +123,7 @@ public class PlayerHealth : MonoBehaviour
     }
 
 
-    void HandlePlayerDeath()
+    public void HandlePlayerDeath()
     {
         isDead = true;
 
@@ -140,9 +145,32 @@ public class PlayerHealth : MonoBehaviour
         // You can also stop any other gameplay logic here
         Debug.Log("Player is dead!");
 
-        TerminateGame();
+        //TerminateGame();
+        EndGame();
     }
 
+
+    private void EndGame()
+    {
+        // "Congratulations" screen
+        Debug.Log("Congrats! You collected all 3 Golden Dragon Statues!");
+        if (congratsScreen != null)
+        {
+            congratsScreen.SetActive(true);
+        }
+        Time.timeScale = 0;
+
+        // Show cursor
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        
+    }
+    public void restart()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
+    }
     void TerminateGame()
     {
 #if UNITY_EDITOR
