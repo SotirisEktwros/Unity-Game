@@ -59852,7 +59852,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Try Again
+  m_text: Game Over
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9915191b36b908b43baaa96bfb209983, type: 2}
   m_sharedMaterial: {fileID: -4423638244269525220, guid: 9915191b36b908b43baaa96bfb209983, type: 2}
