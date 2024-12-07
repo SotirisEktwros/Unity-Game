@@ -45,6 +45,7 @@ public class StatueCollect : Interactable
     }
     public void RestartGame()
     {
+        collectedCount = 0;
 
         if (congratsScreen != null)
         {
@@ -57,7 +58,6 @@ public class StatueCollect : Interactable
 
         // Reload scene
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        collectedCount = 0;
 
     }
 }
