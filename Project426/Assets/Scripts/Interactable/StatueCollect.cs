@@ -23,7 +23,7 @@ public class StatueCollect : Interactable
         Debug.Log("Collected Count: " + collectedCount);
         Destroy(gameObject);
         Instantiate(particle, transform.position, Quaternion.identity);
-        if (collectedCount == 4)
+        if (collectedCount == 1)
         {
             EndGame();
         }
@@ -46,8 +46,16 @@ public class StatueCollect : Interactable
     public void RestartGame()
     {
         collectedCount = 0;
-        // Continue time
+
+        if (congratsScreen != null)
+        {
+            congratsScreen.SetActive(false);
+        }
+        // Play again
         Time.timeScale = 1;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
         // Reload scene
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
