@@ -9,7 +9,7 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: Trap
   m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
-  m_Parent: {fileID: 2100000, guid: b51d0b414b9b6224faf8ede60ff53d2c, type: 2}
+  m_Parent: {fileID: 2100000, guid: 8482b47a21c302a4abd104b937fbbda8, type: 2}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords: []
