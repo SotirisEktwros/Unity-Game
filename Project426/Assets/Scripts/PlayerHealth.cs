@@ -2,6 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEditor;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -21,6 +25,7 @@ public class PlayerHealth : MonoBehaviour
 
     // Reference to the fire particle
     private ParticleSystem fireEffect;
+    private bool isDead = false;
 
     // Start is called before the first frame update
     void Start()
@@ -39,6 +44,12 @@ public class PlayerHealth : MonoBehaviour
     {
         health = Mathf.Clamp(health, 0, maxHealth);
         UpdateHealthUI();
+
+        if (health <= 0 && !isDead)
+        {
+            HandlePlayerDeath();
+        }
+
         if (fireEffect == null || !fireEffect.isPlaying)
         {
             if (overlay.color.a > 0)
@@ -82,6 +93,9 @@ public class PlayerHealth : MonoBehaviour
             percentComplete = percentComplete * percentComplete;
             frontHealthBar.fillAmount=Mathf.Lerp(fillF,BackHealthBar.fillAmount,percentComplete);   
         }
+
+
+       
     }
 
     public void TakeDamage(float damage)
@@ -102,4 +116,42 @@ public class PlayerHealth : MonoBehaviour
         health += healAmount;
         lerpTimer = 0f;
     }
+
+
+    void HandlePlayerDeath()
+    {
+        isDead = true;
+
+        // Stop the player's movement
+        // Assuming the player has a movement script, disable it
+        var movement = GetComponent<InputManager>(); // Replace with your actual movement script
+        if (movement != null)
+        {
+            movement.enabled = false;
+        }
+
+        // Optionally, you can stop animations
+        var animator = GetComponent<Animator>();
+        if (animator != null)
+        {
+            animator.SetTrigger("Die"); // Use an "Die" animation trigger if you have one
+        }
+
+        // You can also stop any other gameplay logic here
+        Debug.Log("Player is dead!");
+
+        TerminateGame();
+    }
+
+    void TerminateGame()
+    {
+#if UNITY_EDITOR
+        // Stop the game in the editor
+        EditorApplication.isPlaying = false;
+#else
+        // Quit the application
+        Application.Quit();
+#endif
+    }
+
 }
